@@ -1,120 +1,29 @@
-![Versine](assets/banner.svg)
+![Versine](https://raw.githubusercontent.com/fzizzle/obsidian-versine/2418d23c200b715ba5b2e658e2867997a1dff1ab/assets/banner.svg)
 
-**Diagrams you can move, inside your Obsidian notes.**
+Drag, play and compare interactive diagrams in Obsidian’s Reading view and Live Preview. Versine works offline with SVG and HTML files that contain a sequence of drawings. Ordinary SVGs stay still.
 
-Slide a load along a beam and watch the bending moment follow. Hollow out a tube, turn a stress element, stop halfway and look closely. Versine turns compatible SVG and HTML study diagrams into something you can drag, play and compare. It works offline, in Reading view and Live Preview.
+**[Download Versine for Obsidian](https://github.com/fzizzle/obsidian-versine/archive/refs/heads/main.zip)** · Version 1.2.0 · Requires Obsidian 1.8 or later
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/beam-dark.png">
-  <img src="assets/beam-light.png" alt="A 10 kN load on a beam, 1.2 m from the left support, with its bending moment diagram and a slider underneath" width="604">
-</picture>
+## Install
 
-<sub>Version 1.2.0 · Obsidian 1.8 or later · Plugin id <code>interactive-svg</code></sub>
-
-## New in 1.2
-
-- **Go to an exact value.** Click the readout, or press Enter on the slider, and type a number. Versine moves to the nearest setting stored in the diagram.
-- **Read the difference.** Set pins A and B in focus view and the header shows B − A, with its unit.
-- **Link to a moment.** Right-click and choose **Copy embed at this value**. Paste it into a note and the diagram opens at that setting.
-- **Take the motion with you.** Right-click and choose **Export animated GIF…**. With the A–B loop on, the GIF covers that interval. Otherwise it covers the full range.
+1. Unzip the download. Rename the folder containing `main.js`, `manifest.json` and `styles.css` to `interactive-svg`.
+2. Move that folder into your vault’s hidden `.obsidian/plugins/` folder. Create `plugins` if needed. The script should now be at `.obsidian/plugins/interactive-svg/main.js`.
+3. Restart Obsidian. In **Settings → Community plugins**, turn on community plugins if prompted, then enable **Versine**.
 
 ## Try it
 
-Extract **Versine Demo.zip** and open the extracted **Versine Demo** folder as a vault. The archive includes the plugin and five examples. Enable **Versine** under Community plugins and open **Start here**.
-
-### Compare two settings
-
-Press **F** on the slider or use the expand button on the drawing. In the beam example, set **A** at 1.2 m, slide to the midpoint at 2 m and set **B**. The header now reads B − A = +0.8 m. Click either saved value to return to it. Enable the loop between the pins and press Play. Choose **0.25×** to study small changes, **0.5×**, **1×** or **2×** to change pace.
-
-To move a pin, scrub to another value and use the small button beside that pin. To clear a pin, recall it first and click the × beside it. Setting both pins at the same value keeps the last one you set. You can scrub anywhere while a loop is enabled. Playback returns to the selected interval when you press Play.
-
-![Focus view with the difference between A and B](assets/focus.png)
-
-### Share an animation
-
-Right-click the drawing and choose **Export animated GIF…**. The animation uses the selected playback speed and loops back to the start. When looping is enabled it runs from A to B and back, even if B is smaller. **Save GIF** creates a standalone file that you can attach to a message. The recipient needs only an image viewer.
-
-**Copy GIF file** appears where the clipboard can accept GIFs or on Linux desktop. On Linux this creates a temporary file for file pastes. Paste within 30 minutes while Obsidian is open. Copying another GIF or unloading the plugin removes the previous temporary file. Use **Save GIF** for chats that cannot paste files. A system share button appears when the device supports sharing the file.
-
-Everything is generated locally. Closing the preview cancels an unfinished export. The GIF contains the diagram on a white background without player controls or surrounding notes.
-
-## Install in another vault
-
-1. Extract **interactive-svg-1.2.0.zip** into the vault’s hidden `.obsidian/plugins/` directory. The resulting `interactive-svg` folder should contain `manifest.json`, `main.js` and `styles.css` directly.
-2. Reload Obsidian. In **Settings → Community plugins**, enable **Versine**.
-3. Copy the demo’s **Diagrams** folder into your vault. Add one of the following embeds on its own line.
+Right-click [one-file.svg](https://github.com/fzizzle/obsidian-versine/raw/2418d23c200b715ba5b2e658e2867997a1dff1ab/fixtures/one-file.svg), choose **Save link as**, and save it in your vault. Add this line to a note and move the cursor to another line.
 
 ```md
-![[Diagrams/beam.svg]]
-
-![[Diagrams/one-file.svg|420]]
-
-![[Diagrams/mohr-facet.html]]
-
-![](Diagrams/section-stress.html)
-
-![[Diagrams/beam.svg|a = 1.7 m]]
+![[one-file.svg]]
 ```
 
-The last line opens the beam at 1.7 m. Add a width after it if you need one, as in `![[Diagrams/beam.svg|a = 1.7 m|420]]`.
+Drag the drawing or press **Play** to see a square change shape. Click the number beside the slider to enter a value.
 
-The beam example pairs a still SVG with a same-name HTML file in the same folder. Keep both files together. The still works in other Markdown readers. The shear example stores all its settings in a single SVG. You can also embed a compatible HTML page directly, even when Obsidian hides HTML files in its file explorer.
+- **Compare two values.** With the slider focused, press **F** to expand the diagram. Press **A** at one value and **B** at another. Press **L** to loop between them, then **Space** to play or pause.
+- **Share an animation.** Right-click the drawing and choose **Export animated GIF…**. Save the GIF to share it outside Obsidian. An active loop limits the export to the selected interval.
+- **Reuse a setting.** Choose **Copy embed at this value** and paste it into another note in the same vault.
 
-## Controls
+On Linux, **Copy GIF file** saves a temporary file outside your vault so other apps can paste it. Versine removes it after 30 minutes, when you copy another GIF, or when the plugin unloads.
 
-| Gesture | Result |
-| --- | --- |
-| Drag the drawing horizontally | Move relative to the current setting |
-| Click or drag the track | Jump or scrub to a position |
-| Click the readout, or Enter on the slider | Type a value. Enter confirms, Escape cancels |
-| F | Enter or leave focus view |
-| A or B | Pin the current setting or clear that pin at the same setting |
-| 1 or 2 | Recall A or B |
-| L | Toggle looping between two distinct pins |
-| Play or Space | Play back and forth, or pause |
-| Click a playing drawing | Stop at the nearest setting |
-| Left or Right | Move one setting, or ten with Shift |
-| Home or End | Go to the first or last setting |
-| Double-click or Escape | Return to the starting setting. Escape stops playback first |
-| Up or Down | Leave the slider. In Live Preview, step onto a diagram from an adjacent line |
-| Right-click | Copy an embed at this value, copy a PNG, save a static SVG, export an animated GIF, or open the source in its default application on desktop |
-
-The track fills from zero when the values cross zero. The small mark below the track takes you back to the starting setting. The readout may add trailing zeros to keep decimal points aligned. The diagram itself keeps its original labels.
-
-Press shortcuts while the slider has keyboard focus. Escape closes focus view first. Pins, speed and selection last for this viewing session. Moving a slider never edits the note. Separate copies of one diagram share data and have independent controls. Playback starts only on request, pauses while hidden or unfocused, and follows the operating system’s reduced-motion preference.
-
-## Compatible files
-
-Versine reads diagrams containing a sequence of SVG drawings and a value for each one. Ordinary SVGs, general interactive websites and unsupported files keep their normal Obsidian behavior. To author a diagram, supply a JSON object in an HTML `<script id="frames" type="application/json">` or in an SVG `<metadata id="frames">`. In SVG, XML-escape the JSON or place it inside CDATA.
-
-- `label` names the variable, `values` gives one number or string per setting, `start` is a zero-based index and `unit` is optional.
-- `svgs` holds complete SVG strings. Alternatively supply `parts` as a list of strings and `frames` as lists of zero-based part indices. Concatenating the parts for a setting must give a complete SVG.
-- All settings must share a canvas. Each root must declare the SVG namespace. Supported elements include groups, titles, descriptions, rectangles, lines, circles, ellipses, polylines, polygons, paths, text and tspans. Use presentation attributes for shapes and text. Scripts, styles, external references, links, images and filters are rejected inside frames.
-- Input limits are 4 MiB per file, 4,194,304 characters of expanded SVG, 200 settings, 2,000 elements and 20,000 numeric parameters per setting.
-
-Prefer the embeds above. The plugin reads their frame data without running page scripts. For older notes, it can also recognize local HTML iframes and resolve moved files by name inside the vault. Obsidian may start loading an iframe before the plugin sees it. Only use iframes and open external pages you trust.
-
-## Build and test
-
-Everything needed is in this repository. The tests and the demo vault share the seven engineering diagram files in [`fixtures/`](fixtures).
-
-```sh
-npm ci
-npm test
-npm run build
-npm run test:obsidian
-npm run bench:memory
-npm run bench:render
-npm run release
-npm run test:demo
-```
-
-The desktop harness needs Linux, an X11 display and Obsidian on PATH. Set `OBSIDIAN` to an alternate executable. It uses a fresh temporary profile and vault, remote debugging on a random local port, and software rendering. Use an isolated display such as Xvfb on a headless machine. `npm run release` writes the installer and demo vault to `dist/`. Release packaging and the demo test also require Python 3.10 or later. No npm dependencies are needed at runtime.
-
-See [implementation and measurements](PERFORMANCE.md) for what the tests cover.
-
-## The name
-
-The [versine](https://en.wikipedia.org/wiki/Versine) is an old trigonometric function, 1 − cos θ. It measures how far an arc rises above its chord. The logo is a string hung from two pins, with a weight sliding along it. The string keeps its length, the V keeps changing.
-
-The mark is available as [SVG](assets/logo.svg) and [PNG](assets/logo.png).
+[MIT license](LICENSE) · [Report a problem](https://github.com/fzizzle/obsidian-versine/issues)
