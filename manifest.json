@@ -1,0 +1,9 @@
+{
+  "id": "interactive-svg",
+  "name": "Versine",
+  "version": "1.2.0",
+  "minAppVersion": "1.8.0",
+  "description": "Drag, play and compare interactive SVG study diagrams inside your notes.",
+  "author": "Versine contributors",
+  "isDesktopOnly": false
+}

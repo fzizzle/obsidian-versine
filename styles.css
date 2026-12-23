@@ -1,0 +1,792 @@
+.isvg-frame {
+  display: block;
+}
+.internal-embed.isvg-host,
+.isvg-frame.isvg-host {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: default;
+  white-space: normal;
+  text-align: left;
+}
+.isvg-host > :not(.isvg, .isvg-spacer) {
+  display: none !important;
+}
+.isvg-spacer,
+.isvg {
+  display: block;
+  max-width: 100%;
+}
+.isvg {
+  margin: 0.4em auto;
+  user-select: none;
+  -webkit-user-select: none;
+  direction: ltr;
+  color: var(--text-normal);
+  font: var(--font-ui-small)/1.35 var(--font-interface);
+}
+.isvg-scene {
+  display: block;
+  contain: layout paint;
+}
+.isvg-scene:has(+ .isvg-controls) {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.isvg-scene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  pointer-events: none;
+}
+.isvg-controls {
+  --knob: 14px;
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  margin-top: 5px;
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+.isvg .isvg-play {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+}
+.isvg .isvg-play:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.isvg .isvg-play:active {
+  background: var(--background-modifier-active-hover);
+}
+.isvg .isvg-play[aria-label='Pause'] {
+  color: var(--text-normal);
+}
+/* Both marks have eight points, so one opens into the other. */
+.isvg-play::before {
+  content: '';
+  background: currentColor;
+  width: 10px;
+  height: 12px;
+  clip-path: polygon(8% 0, 54% 25%, 54% 25%, 54% 25%, 54% 25%, 100% 50%, 100% 50%, 8% 100%);
+}
+.isvg-play[aria-label='Pause']::before {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+.isvg .isvg-play:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+.isvg-range {
+  /* The label stands beside it; Obsidian's tooltip would cover the text below. */
+  --no-tooltip: true;
+  flex: 1 1 0;
+  min-width: 26%;
+  height: 32px;
+  padding-inline: calc(var(--knob) / 2);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+/* The ring goes round the dot, the part that the keys move. */
+.isvg-range:focus-visible {
+  outline: none;
+}
+.isvg-range:focus-visible .isvg-thumb::after {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+.isvg-track {
+  display: block;
+  position: relative;
+  height: 4px;
+  width: 100%;
+}
+.isvg-rail {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--background-modifier-border-hover);
+}
+.isvg-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--interactive-accent);
+  transform-origin: 0 50%;
+}
+/* As wide as the track, so moving it by a percentage needs no layout. It hangs to
+   the left of its dot, where it cannot make the note scroll sideways. */
+.isvg-thumb {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+}
+.isvg-thumb::before,
+.isvg-thumb::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--knob) / -2);
+  top: calc(var(--knob) / -2);
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  background: var(--interactive-accent);
+}
+.isvg-thumb::before {
+  opacity: 0;
+}
+/* Start mark: below the rail like the index of a ruler, clear of the filled part. */
+.isvg-track::before {
+  content: '';
+  position: absolute;
+  left: var(--start);
+  top: 7px;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text-muted);
+  opacity: 0;
+}
+.isvg-away .isvg-track::before {
+  opacity: 1;
+}
+/* Pointing at the drawing wakes the dot too: both are handles for one value. */
+@media (hover: hover) {
+  .isvg-range:hover .isvg-thumb::before,
+  .isvg-scene:hover + .isvg-controls .isvg-thumb::before {
+    opacity: 0.18;
+    transform: scale(1.6);
+  }
+}
+.isvg-range:active .isvg-thumb::before,
+.isvg-scene:active + .isvg-controls .isvg-thumb::before {
+  opacity: 0.28;
+  transform: scale(1.75);
+}
+.isvg-label,
+.isvg-value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.isvg-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--text-muted);
+  margin-left: 0.35em;
+}
+.isvg-value {
+  display: block;
+  flex: 0 0 auto;
+  /* Its size is fixed, so new digits are laid out in here and nowhere else. */
+  height: 1.35em;
+  max-width: 40%;
+  contain: strict;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+.isvg-unit {
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .isvg-play::before {
+    transition: clip-path 140ms ease-out;
+  }
+  .isvg-thumb::before,
+  .isvg-track::before {
+    transition:
+      opacity 140ms ease-out,
+      transform 140ms ease-out;
+  }
+}
+@media print {
+  .isvg-controls {
+    display: none !important;
+  }
+  .isvg {
+    break-inside: avoid;
+    --interactive-svg-paper: #fff;
+  }
+}
+@media (pointer: coarse) {
+  .isvg-controls {
+    --knob: 18px;
+  }
+  .isvg-track::before {
+    top: 9px;
+  }
+  .isvg .isvg-play {
+    flex-basis: 40px;
+    height: 40px;
+  }
+  .isvg-range {
+    height: 40px;
+  }
+}
+
+/* Expanded view ----------------------------------------------------------- */
+
+.isvg {
+  position: relative;
+}
+.isvg [hidden],
+.isvg-focus [hidden] {
+  display: none !important;
+}
+.isvg-spacer {
+  margin: 0.4em auto;
+  font: var(--font-ui-small)/1.35 var(--font-interface);
+}
+
+/* Two corners over the top right of the drawing. It takes no room, and shows
+   when the diagram is pointed at or reached with the keyboard. */
+.isvg button.isvg-expand {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+  opacity: 0;
+}
+.isvg-expand::before,
+.isvg-expand::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+}
+.isvg-expand::before {
+  top: 8px;
+  right: 8px;
+  border-width: 1.5px 1.5px 0 0;
+}
+.isvg-expand::after {
+  bottom: 8px;
+  left: 8px;
+  border-width: 0 0 1.5px 1.5px;
+}
+.isvg:hover button.isvg-expand,
+.isvg:has(:focus-visible) button.isvg-expand {
+  opacity: 1;
+}
+.isvg button.isvg-expand:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.isvg button.isvg-expand:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+/* A and B on the rail, drawn as a dimension: A |-----| B. */
+.isvg-mark,
+.isvg-between {
+  --rise: 6px;
+  position: absolute;
+  bottom: calc(100% + var(--rise));
+  pointer-events: none;
+}
+.isvg-mark {
+  height: 9px;
+  padding-left: 3px;
+  border-left: 1.5px solid;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 9px;
+}
+.isvg-mark.isvg-before {
+  padding: 0 3px 0 0;
+  border: solid;
+  border-width: 0 1.5px 0 0;
+  transform: translateX(-100%);
+}
+.isvg-between {
+  height: 1.5px;
+  margin-bottom: 4px;
+  background: var(--interactive-accent);
+}
+
+/* The dialog is the whole window: a dimmed page with the panel in the middle.
+   The panel is as large as the drawing can usefully be, and no larger. */
+.isvg-focus {
+  --edge: 32px;
+  --pad: 28px;
+  --chrome: 176px;
+  --fit: min(
+    var(--isvg-width) * 1.8px,
+    100vw - 2 * (var(--edge) + var(--pad)),
+    (100vh - 2 * var(--edge) - var(--chrome)) * var(--isvg-ratio)
+  );
+  --hit: 32px;
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-modal, 50);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--edge);
+  border: none;
+  background: none;
+  color: var(--text-normal);
+  font: var(--font-ui-small)/1.35 var(--font-interface);
+  outline: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-app-region: no-drag;
+  -webkit-tap-highlight-color: transparent;
+}
+.isvg-focus[open] {
+  display: grid;
+  place-items: center;
+}
+.isvg-focus::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--background-modifier-cover, rgba(0, 0, 0, 0.5));
+}
+.isvg-panel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: max(var(--fit) + 2 * var(--pad), min(560px, 100vw - 2 * var(--edge)));
+  max-height: 100%;
+  padding: 12px var(--pad) 16px;
+  overflow: hidden auto;
+  background: var(--background-primary);
+  border-radius: var(--radius-l, 12px);
+  box-shadow:
+    0 0 0 1px var(--background-modifier-border),
+    var(--shadow-l, 0 16px 48px rgba(0, 0, 0, 0.3));
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.isvg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.isvg-title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+}
+.isvg-stage {
+  flex: 0 0 auto;
+}
+.isvg-stage > .isvg {
+  width: 100% !important;
+  margin: 0;
+}
+.isvg-stage .isvg-scene {
+  width: var(--fit);
+  max-width: 100%;
+  margin-inline: auto;
+}
+.isvg-stage .isvg-expand {
+  display: none;
+}
+/* The play mark, not its hit area, lines up with the title. */
+.isvg-stage .isvg-controls {
+  margin: 12px 0 0 -9px;
+}
+.isvg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.isvg-focus button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--hit);
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  box-shadow: none;
+  font: inherit;
+  cursor: pointer;
+}
+.isvg-focus button.isvg-close,
+.isvg-focus button.isvg-set,
+.isvg-focus button.isvg-loop {
+  flex: 0 0 auto;
+  width: var(--hit);
+}
+.isvg-focus button.isvg-close {
+  margin-right: -8px;
+}
+.isvg-focus button.isvg-close:hover,
+.isvg-focus button.isvg-recall:hover,
+.isvg-focus button.isvg-set:hover,
+.isvg-focus button.isvg-loop:hover:enabled {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  box-shadow: none;
+}
+.isvg-focus button:active:enabled {
+  background: var(--background-modifier-active-hover);
+}
+.isvg-focus button:focus-visible,
+.isvg-speed input:focus-visible + span {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+.isvg-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A - loop - B, in the order they stand on the rail. */
+.isvg-compare {
+  display: flex;
+  align-items: center;
+  margin-left: -8px;
+}
+.isvg-pin {
+  display: flex;
+  align-items: center;
+  min-width: calc(var(--isvg-chars) * 1ch + 40px + var(--hit));
+}
+.isvg-focus button.isvg-recall {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 8px;
+}
+.isvg-letter {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.isvg-pin-value {
+  max-width: 14ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+.isvg-empty .isvg-pin-value {
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+}
+.isvg-empty .isvg-set {
+  visibility: hidden;
+}
+.isvg-focus button.isvg-loop {
+  margin-inline: 8px;
+}
+.isvg-focus button.isvg-loop:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.isvg-focus button.isvg-loop[aria-pressed='true']:enabled {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.isvg-speeds {
+  --no-tooltip: true;
+  display: flex;
+  margin-right: -10px;
+}
+.isvg-speed {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.isvg-speed input[type='radio'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.isvg-speed span {
+  display: grid;
+  place-items: center;
+  height: var(--hit);
+  padding: 0 10px;
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+}
+.isvg-speed:hover span {
+  color: var(--text-normal);
+}
+.isvg-speed input:checked + span {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .isvg button.isvg-expand {
+    transition: opacity 140ms ease-out;
+  }
+  .isvg-focus::before {
+    animation: isvg-dim 180ms ease-out;
+  }
+}
+@keyframes isvg-dim {
+  from {
+    opacity: 0;
+  }
+}
+@media (pointer: coarse) {
+  .isvg-focus {
+    --hit: 40px;
+    --chrome: 200px;
+  }
+  .isvg-stage .isvg-controls {
+    margin-left: -15px;
+  }
+  .isvg button.isvg-expand {
+    width: 40px;
+    height: 40px;
+  }
+  .isvg-expand::before {
+    top: 13px;
+    right: 13px;
+  }
+  .isvg-expand::after {
+    bottom: 13px;
+    left: 13px;
+  }
+  .isvg-mark,
+  .isvg-between {
+    --rise: 8px;
+  }
+}
+/* Nothing to hover with: leave a faint mark where the button is. */
+@media (hover: none) {
+  .isvg button.isvg-expand {
+    background: none;
+    opacity: 0.55;
+  }
+}
+/* Narrow windows and phones: the panel is the window. */
+@media (max-width: 600px) {
+  .isvg-focus {
+    --edge: 0px;
+    --pad: 16px;
+    --chrome: 250px;
+  }
+  .isvg-panel {
+    height: 100%;
+    padding-top: calc(8px + max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px)));
+    padding-bottom: calc(12px + max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px)));
+    border-radius: 0;
+  }
+  /* The drawing takes the middle; everything to press stays by the thumbs. */
+  .isvg-stage,
+  .isvg-stage > .isvg {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+  .isvg-stage .isvg-scene {
+    margin-block: auto;
+  }
+  .isvg-compare,
+  .isvg-speeds {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    margin-inline: 0;
+  }
+  .isvg-pin {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .isvg-focus button.isvg-recall {
+    min-width: 0;
+    gap: 5px;
+    padding-inline: 8px 2px;
+  }
+  .isvg-focus button.isvg-loop {
+    margin-inline: 2px;
+  }
+  .isvg-compare {
+    min-width: 0;
+    flex-basis: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+  .isvg-speed {
+    flex: 1;
+  }
+}
+/* Short windows, such as a phone on its side. */
+@media (max-height: 460px) and (min-width: 601px) {
+  .isvg-focus {
+    --edge: 0px;
+    --chrome: calc(58px + 2 * var(--hit));
+  }
+  .isvg-panel {
+    width: 100%;
+    height: 100%;
+    padding-block: 4px;
+    border-radius: 0;
+  }
+  .isvg-head,
+  .isvg-stage .isvg-controls,
+  .isvg-tools {
+    margin-block: 0;
+  }
+  .isvg-tools {
+    padding-top: 4px;
+  }
+}
+@media print {
+  .isvg-expand,
+  .isvg-mark,
+  .isvg-between,
+  .isvg-focus {
+    display: none !important;
+  }
+}
+
+/* The readout is also the entry field. Keep the rail fixed while editing. */
+.isvg-value[role='button'] {
+  cursor: text;
+  border-radius: 3px;
+  outline-offset: 3px;
+}
+.isvg-value[role='button']:hover {
+  text-decoration: underline dotted var(--text-faint);
+  text-underline-offset: 0.18em;
+}
+.isvg-value[role='button']:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+}
+.isvg-controls input.isvg-entry[type='text'] {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  max-width: 40%;
+  min-width: 0;
+  height: 1.35em;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 3px;
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: none;
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 3px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.isvg-controls input.isvg-entry[type='text']:invalid {
+  outline-color: var(--text-error);
+}
+.isvg-delta {
+  margin-left: auto;
+  flex-shrink: 0;
+  max-width: 53%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.isvg-export {
+  display: grid;
+  gap: 16px;
+}
+.isvg-export progress,
+.isvg-export img {
+  width: 100%;
+}
+.isvg-export img {
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: var(--radius-s);
+}
+.isvg-export .isvg-caption,
+.isvg-export .isvg-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.isvg-export .isvg-caption {
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.isvg-export .isvg-caption span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.isvg-export .isvg-caption span:last-child {
+  flex: none;
+  margin-left: auto;
+}
+.isvg-export .isvg-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

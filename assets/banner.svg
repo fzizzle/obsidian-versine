@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Versine</title>
+  <desc id="d">The word versine beside a string hung from two pins. A red weight slides along it, leaving a fan of earlier positions behind.</desc>
+  <rect width="1280" height="400" rx="28" fill="#f8c630"/>
+  <g transform="translate(92 163) scale(.98)" fill="none" stroke="#19171f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0 41 100 82 0"/>
+    <path d="M113 50H213A50 50 0 1 0 197 87"/>
+    <path d="M250 100V0M250 46C250 16 268 0 298 1"/>
+    <path d="M388 16C379 4 367 0 354 0 335 0 322 10 322 25 322 60 391 38 391 74 391 90 376 100 355 100 339 100 326 94 317 82"/>
+    <path d="M430 100V0"/>
+    <path d="M471 100V0M471 43C471 16 488 0 512 0 537 0 553 16 553 43V100"/>
+    <path d="M590 50H690A50 50 0 1 0 674 87"/>
+    <circle cx="430" cy="-41" r="16" fill="#e8412c" stroke="none"/>
+  </g>
+  <g fill="none" stroke="#19171f" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M868 92 870 259.9 1184 92" stroke-width="2.6" opacity="0.25"/>
+    <path d="M868 92 887 269.2 1184 92" stroke-width="2.6" opacity="0.30"/>
+    <path d="M868 92 904 277 1184 92" stroke-width="2.6" opacity="0.36"/>
+    <path d="M868 92 921 283.5 1184 92" stroke-width="2.6" opacity="0.41"/>
+    <path d="M868 92 938 288.9 1184 92" stroke-width="2.6" opacity="0.47"/>
+    <path d="M868 92 955 293.2 1184 92" stroke-width="2.6" opacity="0.52"/>
+    <path d="M868 92 972 296.5 1184 92" stroke-width="2.6" opacity="0.57"/>
+    <path d="M868 92 989 298.9 1184 92" stroke-width="2.6" opacity="0.63"/>
+    <path d="M868 92 1006 300.4 1184 92" stroke-width="2.6" opacity="0.68"/>
+    <path d="M868 92 1023 301 1184 92" stroke-width="2.6" opacity="0.74"/>
+    <path d="M868 92 1040 300.7 1184 92" stroke-width="2.6" opacity="0.79"/>
+    <path d="M868 92 1057 299.5 1184 92" stroke-width="2.6" opacity="0.85"/>
+    <path d="M868 92 1074 297.5 1184 92" stroke-width="2.6" opacity="0.90"/>
+    <path d="M868 92 1098 293 1184 92" stroke-width="19"/>
+  </g>
+  <circle cx="1098" cy="293" r="24" fill="#e8412c" stroke="#f8c630" stroke-width="7.2"/>
+</svg>
